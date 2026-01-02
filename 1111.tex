@@ -1,0 +1,255 @@
+\documentclass{beamer}
+
+% --- Theme ---
+\usetheme{Warsaw} 
+\setbeamertemplate{headline}{} % remove top header/index
+
+% --- Footer with author, topic, date, slide numbers ---
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+    \usebeamerfont{author in head/foot}Deepika
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}Introduction to Calculus
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.16\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}October 2025
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.17\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+    \insertframenumber{} / \inserttotalframenumber
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% --- Packages ---
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{mathrsfs} % fancy math fonts
+\usepackage{lmodern} % modern fonts
+
+% --- Pastel/Spring Color Palette ---
+\definecolor{pastelpink}{RGB}{255, 210, 220}
+\definecolor{pastelblue}{RGB}{190, 220, 235}
+\definecolor{pastelyellow}{RGB}{255, 253, 208}
+\definecolor{pastelgreen}{RGB}{210, 235, 205}
+\definecolor{textdark}{RGB}{60,45,50}
+
+% --- Slide background ---
+\setbeamercolor{background canvas}{bg=pastelpink!15} 
+\setbeamercolor{frametitle}{fg=textdark,bg=pastelpink!40}
+\setbeamercolor{block title}{fg=textdark,bg=pastelblue!40}
+\setbeamercolor{block body}{fg=textdark,bg=pastelblue!10}
+\setbeamercolor{example title}{fg=textdark,bg=pastelgreen!40}
+\setbeamercolor{example body}{fg=textdark,bg=pastelgreen!10}
+\setbeamercolor{alerted text}{fg=pastelyellow}
+\setbeamercolor{item}{fg=textdark}
+
+% --- Fonts ---
+\setbeamerfont{frametitle}{series=\bfseries,parent=structure}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{example title}{series=\bfseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+% --- Title Info ---
+\title[Calculus Basics]{Introduction to Calculus}
+\author[Deepika]{Deepika \\ Roll No: 23/5051 \\ B.Sc. (H) Computer Science — SEC Assignment}
+\institute{LaTeX Beamer Presentation}
+\date{October 2025}
+
+\begin{document}
+
+% --- Title Slide ---
+\begin{frame}
+  \setbeamercolor{background canvas}{bg=pastelpink} 
+  \titlepage
+\end{frame}
+
+% --- Outline ---
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% --- Section: Introduction ---
+\section{Introduction to Calculus}
+
+\begin{frame}{What is Calculus?}
+\begin{block}{Overview}
+Calculus studies continuous change. It provides tools for modeling dynamic systems, ranging from motion to complex phenomena. The two main branches are:
+\begin{itemize}
+\item \textbf{Differential Calculus:} focuses on rates of change and slopes of curves
+\item \textbf{Integral Calculus:} focuses on accumulation and areas under curves
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Applications}
+Physics: Motion, velocity, acceleration \\
+Engineering: Circuit analysis, fluid dynamics \\
+Economics: Cost, revenue, optimization \\
+Biology: Population growth, enzyme kinetics
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Historical Background}
+Calculus was developed independently by \textbf{Newton} and \textbf{Leibniz}. Newton focused on motion and rates of change, while Leibniz introduced modern notation. Modern calculus is rigorous using limits and functions.
+
+\begin{block}{Important Symbols}
+\[
+\alpha, \beta, \gamma \in \mathbb{R}, \quad \infty, \quad \int, \quad \frac{d}{dx}, \quad \lim_{x \to a} 
+\]
+\end{block}
+\end{frame}
+
+\begin{frame}{Branches of Calculus}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Differential Calculus}
+Deals with derivatives of functions. Questions answered: How fast is an object moving? Slope of a curve? 
+\[
+f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}
+\]
+\end{block}
+\column{0.5\textwidth}
+\begin{block}{Integral Calculus}
+Deals with accumulation and areas under curves:
+\[
+\text{Definite: } \int_a^b f(x) dx, \quad \text{Indefinite: } \int f(x) dx = F(x)+C
+\]
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Graphical Representation: Derivative}
+\begin{tikzpicture}[scale=0.7] % scale reduced to fit slide
+\draw[->] (-0.5,0) -- (4.5,0) node[right]{x};
+\draw[->] (0,-0.5) -- (0,4.5) node[above]{f(x)};
+\draw[thick,blue,domain=0:4,smooth,variable=\x] plot ({\x},{0.5*\x*\x});
+\node at (3.5,3.5) {f(x) = x\(^2\)};
+\draw[red, thick] (2,0) -- (2,2);
+\draw[red, thick] (0,2) -- (2,2);
+\draw[red,dashed] (2,0) -- (2,2);
+\end{tikzpicture}
+
+\begin{alertblock}{Interpretation}
+Slope of tangent at \(x=2\) is \(f'(2) = 4\).
+\end{alertblock}
+\end{frame}
+
+% --- Section: Differential Calculus ---
+\section{Differential Calculus}
+
+\begin{frame}{Rules of Differentiation}
+\begin{block}{Basic Rules}
+\begin{itemize}
+  \item Power: \((x^n)' = n x^{n-1}\)
+  \item Constant: \((c f(x))' = c f'(x)\)
+  \item Sum/Difference: \((f\pm g)' = f' \pm g'\)
+  \item Product: \((fg)' = f'g + fg'\)
+  \item Quotient: \((f/g)' = (f'g - fg')/g^2\)
+  \item Chain: \(\frac{d}{dx} f(g(x)) = f'(g(x)) g'(x)\)
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Example}
+If \(f(x) = x^3 \sin x\): \(f'(x) = 3x^2 \sin x + x^3 \cos x\)
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Higher-Order Derivatives}
+Second derivative \(f''(x)\) shows curvature/concavity; higher derivatives appear in physics/engineering. 
+
+\begin{alertblock}{Notation}
+\(f''(x) = \frac{d^2 f}{dx^2}, \quad f^{(n)}(x) = \frac{d^n f}{dx^n}\)
+\end{alertblock}
+
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (-0.5,0) -- (4.5,0) node[right]{x};
+\draw[->] (0,-0.5) -- (0,3.5) node[above]{f(x)};
+\draw[thick,blue,domain=0:4,smooth,variable=\x] plot ({\x},{0.5*\x*\x});
+\draw[red, thick] (1,0.5) -- (1,1);
+\node at (3.5,2.5) {f'' shows concavity};
+\end{tikzpicture}
+\end{frame}
+
+% --- Section: Integral Calculus ---
+\section{Integral Calculus}
+
+\begin{frame}{Indefinite Integrals}
+\(\int x^n dx = \frac{x^{n+1}}{n+1} + C, n \neq -1\)
+
+\begin{exampleblock}{Example}
+\(\int (3x^2+2x+1) dx = x^3 + x^2 + x + C\)
+\end{exampleblock}
+
+\begin{alertblock}{Symbols}
+\(\int, dx, C\)
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Definite Integrals}
+\(\int_a^b f(x) dx = F(b)-F(a)\)
+
+\begin{tikzpicture}[scale=0.7]
+\draw[->] (0,0) -- (5,0) node[right]{x};
+\draw[->] (0,0) -- (0,3) node[above]{f(x)};
+\draw[thick,blue,domain=0:4,smooth,variable=\x] plot ({\x},{0.5*\x*\x});
+\fill[red!30] (1,0) -- plot[domain=1:3] (\x,{0.5*\x*\x}) -- (3,0) -- cycle;
+\node at (2.5,1.5) {Area = \(\int_1^3 f(x) dx\)};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Fundamental Theorem of Calculus}
+\begin{block}{Statement}
+If \(F\) is antiderivative of \(f\) on [a,b], then \(\int_a^b f(x) dx = F(b)-F(a)\)
+\end{block}
+
+\begin{exampleblock}{Example}
+\(f(x)=2x, F(x)=x^2\): \(\int_1^3 2x dx = 9-1 = 8\)
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Table of Derivatives and Integrals}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Function \(f(x)\) & Derivative \(f'(x)\) & Integral \(\int f(x) dx\) \\ \midrule
+\(x^n\) & \(n x^{n-1}\) & \(\frac{x^{n+1}}{n+1} + C\) \\
+\(e^x\) & \(e^x\) & \(e^x + C\) \\
+\(\sin x\) & \(\cos x\) & \(-\cos x + C\) \\
+\(\cos x\) & \(-\sin x\) & \(\sin x + C\) \\
+\(\frac{1}{x}\) & \(-\frac{1}{x^2}\) & \(\ln |x| + C\) \\ \bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+\begin{frame}{Applications of Calculus}
+\begin{block}{Physics}
+Velocity \(v(t)=dx/dt\), acceleration \(a(t)=d^2x/dt^2\); oscillations modeled by DEs
+\end{block}
+\begin{block}{Engineering \& Economics}
+Electrical circuits, control systems; cost & profit optimization
+\end{block}
+\begin{alertblock}{Biology \& Medicine}
+Population growth, disease spread, drug concentration modeling
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Conclusion}
+Calculus enables mathematical modeling of continuous change. Derivatives and integrals allow us to analyze, predict, and optimize real-world systems. LaTeX Beamer ensures clear, structured, and visually appealing presentations with equations, tables, diagrams, and blocks.
+\end{frame}
+
+% --- References ---
+\section{References}
+\begin{frame}{References}
+\begin{thebibliography}{9}
+\bibitem{stewart} Stewart, J., \emph{Calculus: Early Transcendentals}, 9th ed., Cengage Learning, 2020.
+\bibitem{larson} Larson, R., Edwards, B.H., \emph{Calculus}, 11th ed., Cengage Learning, 2018.
+\bibitem{wiki} Wikipedia contributors, "Calculus", \textit{Wikipedia}, 2025.
+\end{thebibliography}
+\end{frame}
+
+\end{document}
